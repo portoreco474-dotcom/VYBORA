@@ -561,6 +561,12 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
    <div id="userReportMsg"></div>
   </form>
  </article>
+<div id="adminReportsPanel" class="item" style="display:none;margin-top:18px">
+ <h3><i data-lucide="inbox"></i> صندوق استقبال الشكاوى والبلاغات (للمدير)</h3>
+ <p class="muted">تظهر هنا الشكاوى والبلاغات التي يرسلها المستخدمون. يمكنك مراجعتها وتغيير حالتها وإرسال رد يظهر لصاحب الشكوى.</p>
+ <div id="reportAdminMsg"></div>
+ <div id="adminReports"><div class="empty">جارٍ تحميل البلاغات...</div></div>
+</div>
 </section>
 <section id="adminstats" class="panel tabpane hidden"><div class="pagebar"><div><div class="muted">VYBORA / إدارة المدير</div><h2><i data-lucide="chart-no-axes-combined"></i> إحصائيات المنصة</h2><p class="muted">نظرة شاملة على المستخدمين والمهام والتفاعل ونشاط المنصة.</p></div><button type="button" class="secondary" onclick="showPage('home')"><i data-lucide="arrow-right"></i> رجوع</button></div><div class="grid"><div class="stat">المستخدمون<b id="susers">0</b></div><div class="stat">المهام<b id="stasks">0</b></div><div class="stat">طلبات التحقق<b id="ssubs">0</b></div><div class="stat">المنشورات<b id="sposts">0</b></div><div class="stat">منشورات الصور والفيديو<b id="smediaPosts">0</b></div><div class="stat">التفاعلات<b id="smediaActions">0</b></div><div class="stat">المشاهدات<b id="smediaViews">0</b></div></div>
 <h3><i data-lucide="list-checks"></i> إدارة المهام</h3><h3><i data-lucide="list-checks"></i> إدارة المهام</h3><div id="admintasks"></div>
@@ -581,9 +587,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 <div id="weeklyRewardAdminMsg"></div></div>
 
 <h3>مراجعة طلبات الإنجاز المعلّقة</h3><div id="adminsubs"></div><h3><i data-lucide="image-check"></i> مراجعة إثباتات التفاعل (إعجاب وتعليق ومشاركة)</h3><p class="muted">افتح صورة الإثبات ثم اعتمدها أو ارفضها مع كتابة السبب.</p><div id="adminInteractionProofs"><div class="empty">جارٍ تحميل إثباتات التفاعل...</div></div>
-<h3><i data-lucide="alert-circle"></i> البلاغات المستلمة من المستخدمين</h3>
-<p class="muted">راجع البلاغ، حدّث حالته، واكتب ردّ المدير ليظهر لصاحب البلاغ.</p>
-<div id="adminReports"><div class="empty">جارٍ تحميل البلاغات...</div></div>
+
 
 
 <h3>مراجعة طلبات شراء النقاط</h3><div id="adminPurchases"></div><h3>إضافة مقال للموقع</h3><div class="two"><div><label>عنوان المقال</label><input id="articleTitle" maxlength="160"></div><div><label>الرابط المختصر</label><input id="articleSlug" maxlength="180"></div></div><label>ملخص المقال</label><textarea id="articleExcerpt" maxlength="300"></textarea><label>نص المقال (100 حرف على الأقل)</label><textarea id="articleBody" rows="7"></textarea><label><input id="articlePublished" type="checkbox" style="width:auto"> نشر المقال</label><button id="saveArticle">حفظ المقال</button><div id="articleMsg"></div><div id="adminArticles"></div><h3><i data-lucide="messages-square"></i> إدارة المنشورات</h3><p class="muted">إضافة منشور وحذف أي منشور من المنصة.</p><div id="adminposts"></div></section>
@@ -648,6 +652,7 @@ async function load(){
  $('adminHelpCard').classList.toggle('hidden',!earlyAdmin);
 $('adminHelpCard').style.display=earlyAdmin?'flex':'none';
  $('adminCompletedCard').classList.toggle('hidden',!earlyAdmin);$('adminCompletedCard').style.display=earlyAdmin?'flex':'none';
+  $('adminReportsPanel').style.display=earlyAdmin?'block':'none';
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(card=>{
   if(['completed','dailyreward','important','mission'].includes(card.dataset.tab))card.style.display=earlyAdmin?'none':'';
  });
@@ -850,9 +855,9 @@ window.updateReport=async id=>{
  try{
   const {error}=await db.from('user_reports').update({status,admin_reply:reply,handled_by:user.id,handled_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',id);
   if(error)throw error;
-  note('adminmsg','تم حفظ حالة البلاغ ورد المدير.','success');
+  note('reportAdminMsg','تم حفظ حالة البلاغ ورد المدير.','success');
   await loadAdmin();
- }catch(e){note('adminmsg','تعذر تحديث البلاغ: '+e.message,'error')}
+ }catch(e){note('reportAdminMsg','تعذر تحديث البلاغ: '+e.message,'error')}
 };
 $('saveWeeklyReward').onclick=async()=>{
  const button=$('saveWeeklyReward'),amount=Number($('weeklyRewardAmount').value);
