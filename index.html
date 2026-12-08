@@ -381,6 +381,20 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 @media(max-width:360px){.section-grid{grid-template-columns:1fr 1fr}.section-card{min-height:108px!important}}
 
 
+/* Keep the masked hero portrait visible at the left corner on desktop and mobile. */
+#auth:before{
+  background-position:left center !important;
+  background-size:auto 100% !important;
+  background-repeat:no-repeat !important;
+}
+@media(max-width:620px){
+  #auth:before{
+    background-position:left center !important;
+    background-size:auto 100% !important;
+    background-repeat:no-repeat !important;
+  }
+}
+
 /* Hide the content publishing and community-post sections from the VYBORA interface */
 #sectionMenu [data-tab="publish"],
 #sectionMenu [data-tab="posts"],
