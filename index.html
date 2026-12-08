@@ -427,6 +427,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
  <h2>أقسام المنصة</h2><p class="muted">اختر القسم لفتحه في صفحة مستقلة</p>
  <div class="section-grid">
   <button id="adminMenuCard" class="section-card hidden" data-tab="admin"><i data-lucide="crown"></i><span>لوحة المدير</span><small>الإدارة والإحصائيات</small></button>
+  <button id="adminUsersCard" class="section-card hidden" data-tab="adminusers"><i data-lucide="users"></i><span>المستخدمون</span><small>الحسابات المسجلة — للمدير فقط</small></button>
   <button class="section-card" data-tab="tasks"><i data-lucide="list-checks"></i><span>التفاعل والمهام</span><small>تصفح منشورات المجتمع أو أنجز المهام الخارجية</small></button>
   <button class="section-card" data-tab="newtask"><i data-lucide="plus-circle"></i><span>نشر طلب تفاعل</span><small>أنشئ طلباً جديداً</small></button>
   <button class="section-card" data-tab="submissions"><i data-lucide="clipboard-check"></i><span>طلبات التحقق</span><small>راجع الطلبات المرسلة</small></button>
@@ -440,7 +441,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
   <button class="section-card" data-tab="settings"><i data-lucide="settings"></i><span>الإعدادات</span><small>إعدادات الحساب والخروج</small></button>
   <button class="section-card" data-tab="important"><i data-lucide="alert-triangle"></i><span>تنبيه مهم جداً</span><small>القوانين والعقوبات والإثباتات والاعتراضات</small></button>
   <button class="section-card" data-tab="mission"><i data-lucide="heart-handshake"></i><span>دور المنصة</span><small>رؤيتنا وهدفنا في بناء مجتمع تفاعلي صادق</small></button>
-  <button class="section-card" data-tab="contact"><i data-lucide="headset"></i><span>تواصل معنا</span><small>واتساب المدير والإبلاغ عن مشكلة</small></button>
+  <button class="section-card" data-tab="contact"><i data-lucide="life-buoy"></i><span>حلول</span><small>المساعدة والبلاغات والتواصل عبر واتساب</small></button>
  </div>
 </section>
 <div class="pagebar hidden" id="pagebar"><div><div class="muted">VYBORA / الصفحات</div><h2 id="pageTitle">الرئيسية</h2></div><div class="actions"><button type="button" class="good hidden" id="adminPageBtn">♛ لوحة المدير</button><button type="button" class="secondary" id="backPageBtn">← رجوع</button><button type="button" class="secondary" id="homePageBtn">⌂ الرئيسية</button></div></div>
@@ -491,7 +492,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
  <button class="secondary" type="button" data-warning-back>← العودة إلى التنبيه الرئيسي</button>
 </section>
 
-<section id="dailyreward" class="panel tabpane hidden"><h2><i data-lucide="gift"></i> الهدية الأسبوعية</h2><p class="muted">احصل على مكافأتك الأسبوعية وأضف النقاط مباشرة إلى محفظتك. يمكنك المطالبة بها مرة واحدة كل 7 أيام.</p><div class="stat" style="margin:18px 0"><span class="stat-icon"><i data-lucide="coins"></i></span><span class="muted">المكافأة الأسبوعية للمستخدم</span><b>500 نقطة</b></div><button id="dailyClaimButton" class="good" type="button"><i data-lucide="gift"></i> استلام الهدية الأسبوعية</button><div id="dailyRewardMsg" style="margin-top:12px"></div></section>
+<section id="dailyreward" class="panel tabpane hidden"><h2><i data-lucide="gift"></i> الهدية الأسبوعية</h2><p class="muted">احصل على مكافأتك الأسبوعية وأضف النقاط مباشرة إلى محفظتك. يمكنك المطالبة بها مرة واحدة كل 7 أيام.</p><div class="stat" style="margin:18px 0"><span class="stat-icon"><i data-lucide="coins"></i></span><span class="muted">المكافأة الأسبوعية للمستخدم</span><b id="weeklyRewardDisplay">500 نقطة</b></div><button id="dailyClaimButton" class="good" type="button"><i data-lucide="gift"></i> استلام الهدية الأسبوعية</button><div id="dailyRewardMsg" style="margin-top:12px"></div></section>
 <section id="tasks" class="panel tabpane"><h2><i data-lucide="list-checks"></i> التفاعل الخارجي والمهام</h2><p class="muted">اختر المنصة التي تريد العمل عليها. جميع المهام هنا تتم على المنصة الأصلية خارج VYBORA، ثم ارفع صورة Screenshot لإثبات الإنجاز. لا توجد إعجابات أو تعليقات أو مشاركات داخلية في هذا القسم.</p><label for="taskPlatformFilter">اختر المنصة التي تريد الاشتغال عليها</label><select id="taskPlatformFilter"><option value="ALL">🌐 جميع المنصات</option><option value="Facebook">Facebook</option><option value="Facebook Page">Facebook Page</option><option value="TikTok">TikTok</option><option value="Instagram">Instagram</option><option value="YouTube">YouTube</option></select><div id="tasklist"></div><hr style="margin:28px 0;border-color:var(--line)"><h2><i data-lucide="folder-open"></i> منشوراتي المنشورة للآخرين</h2><p class="muted">هنا تجد روابط المنشورات التي نشرتها، وعدد التفاعلات والإثباتات التي وصلت إليها.</p><div id="myTaskList"></div></section>
 <section id="newtask" class="panel tabpane hidden"><h2><i data-lucide="plus-circle"></i> أضف محتواك – طلب تفاعل جديد</h2>
 <p class="muted">اختر المنصة ونوع المهمة. متابعة الحساب مكافأتها ثابتة 20 نقطة، ويجب رفع Screenshot واضحة لإثبات المتابعة. يتم حجز مجموع النقاط من محفظتك عند حفظ الطلب.</p>
@@ -581,8 +582,14 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 <div class="item"><h3>مؤشرات التفاعل التفصيلية</h3><div id="engagementStats"></div></div>
 <h3><i data-lucide="wallet"></i> محفظة المدير</h3><div class="item"><div class="row"><div><b>رصيد المدير</b><p class="muted">محفظة إدارية مستقلة بصلاحية غير محدودة</p></div><span class="pill" id="adminWalletStatus">غير محدود</span></div><div class="grid"><div class="stat">حالة المحفظة<b id="adminWalletBalance">غير محدود</b></div><div class="stat">عمليات المدير<b id="adminWalletTransactions">0</b></div></div><p class="muted">لا تُخصم نقاط المهام من محفظة المدير، ويمكن للمدير إرسال النقاط للمستخدمين من قسم إرسال النقاط.</p></div>
 <div class="item" style="margin:18px 0"><div class="row"><div><h3 style="margin:0">إدارة الحسابات المسجلة</h3><p class="muted">افتح صفحة مستقلة لعرض جميع المستخدمين وأرصدتهم.</p></div><button type="button" class="good" onclick="showPage('adminusers')"><i data-lucide="users"></i> عرض المستخدمين</button></div></div>
+<h3><i data-lucide="gift"></i> إعداد الهدية الأسبوعية</h3>
+<div class="item"><p class="muted">غيّر عدد النقاط فقط. يستطيع المستخدم المطالبة بها مرة واحدة كل 7 أيام.</p>
+<label for="weeklyRewardAmount">عدد نقاط الهدية الأسبوعية</label>
+<input id="weeklyRewardAmount" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="مثلاً 500">
+<div class="actions"><button type="button" class="good" id="saveWeeklyReward">حفظ رصيد الهدية</button></div>
+<div id="weeklyRewardAdminMsg"></div></div>
+<h3>المهام المكتملة للمستخدمين — التقرير المفصل</h3><p class="muted">اسم المستخدم، اسم المهمة، تاريخ ووقت الإرسال، حالة المراجعة وتاريخها.</p><div id="allcompleted"></div>
 <h3>سجل معاملات النقاط للمنصة</h3><div id="adminLedger"></div>
-<h3>جميع الإنجازات وتواريخها</h3><div id="allcompleted"></div>
 <h3>مراجعة طلبات الإنجاز المعلّقة</h3><div id="adminsubs"></div><h3><i data-lucide="image-check"></i> مراجعة إثباتات التفاعل (إعجاب وتعليق ومشاركة)</h3><p class="muted">افتح صورة الإثبات ثم اعتمدها أو ارفضها مع كتابة السبب.</p><div id="adminInteractionProofs"><div class="empty">جارٍ تحميل إثباتات التفاعل...</div></div>
 <h3><i data-lucide="alert-circle"></i> البلاغات المستلمة من المستخدمين</h3>
 <p class="muted">راجع البلاغ، حدّث حالته، واكتب ردّ المدير ليظهر لصاحب البلاغ.</p>
@@ -628,6 +635,8 @@ async function load(){
  $('admintab').classList.toggle('hidden',!earlyAdmin);
  $('adminMenuCard').classList.toggle('hidden',!earlyAdmin);
  $('adminMenuCard').style.display=earlyAdmin?'flex':'none';
+ $('adminUsersCard').classList.toggle('hidden',!earlyAdmin);
+ $('adminUsersCard').style.display=earlyAdmin?'flex':'none';
  $('adminAccessBanner').style.display=earlyAdmin?'block':'none';
  $('adminQuick').classList.toggle('hidden',!earlyAdmin);
  if(earlyAdmin){$('adminMenuCard').textContent='👑 لوحة تحكم المدير';$('adminAccessBanner').textContent='👑 فتح لوحة تحكم المدير';$('dailyClaimButton').style.display='none';}
@@ -644,14 +653,18 @@ async function load(){
   db.from('post_interaction_proofs').select('*').order('created_at',{ascending:false}).limit(300)
  ]);
  for(const x of [p,w,t,s,po,tr,pr,ar,mp,ip])if(x.error)throw x.error;
- profile=p.data;wallet=w.data;mediaPosts=mp.data||[];posts=po.data||[];interactionProofs=ip.data||[];const pi=await db.from('post_interactions').select('*').order('created_at',{ascending:false}).limit(3000);if(pi.error)throw pi.error;postInteractions=pi.data||[];const mediaIds=mediaPosts.map(x=>x.id);if(mediaIds.length){const [mi,mv]=await Promise.all([db.from('media_post_interactions_public').select('*').in('post_id',mediaIds).order('created_at',{ascending:false}).limit(1000),db.from('media_post_views').select('post_id').in('post_id',mediaIds)]);if(mi.error)throw mi.error;if(mv.error)throw mv.error;mediaInteractions=mi.data||[];mediaViews=mv.data||[]}else{mediaInteractions=[];mediaViews=[]}$('daily').innerHTML='<i data-lucide="gift"></i> '+(String(profile.role||'').trim().toLowerCase()==='admin'?'100,000,000 نقطة تُضاف تلقائياً يومياً':'استلام 500 نقطة أسبوعية');tasks=t.data;subs=s.data;tx=tr.data;purchaseRequests=pr.data||[];siteArticles=ar.data||[];
+ profile=p.data;wallet=w.data;mediaPosts=mp.data||[];posts=po.data||[];interactionProofs=ip.data||[];
+ const rewardSetting=await db.from('site_settings').select('weekly_reward_points').eq('id',true).single();
+ if(rewardSetting.error)throw rewardSetting.error;
+ const weeklyPoints=Number(rewardSetting.data.weekly_reward_points||500);
+ $('weeklyRewardDisplay').textContent=money(weeklyPoints)+' نقطة';const pi=await db.from('post_interactions').select('*').order('created_at',{ascending:false}).limit(3000);if(pi.error)throw pi.error;postInteractions=pi.data||[];const mediaIds=mediaPosts.map(x=>x.id);if(mediaIds.length){const [mi,mv]=await Promise.all([db.from('media_post_interactions_public').select('*').in('post_id',mediaIds).order('created_at',{ascending:false}).limit(1000),db.from('media_post_views').select('post_id').in('post_id',mediaIds)]);if(mi.error)throw mi.error;if(mv.error)throw mv.error;mediaInteractions=mi.data||[];mediaViews=mv.data||[]}else{mediaInteractions=[];mediaViews=[]}$('daily').innerHTML='<i data-lucide="gift"></i> '+(String(profile.role||'').trim().toLowerCase()==='admin'?'100,000,000 نقطة تُضاف تلقائياً يومياً':'استلام 500 نقطة أسبوعية');tasks=t.data;subs=s.data;tx=tr.data;purchaseRequests=pr.data||[];siteArticles=ar.data||[];
  $('balance').textContent=money(wallet.balance);$('settingsBalance').textContent=money(wallet.balance);$('walletPageBalance').textContent=money(wallet.balance);$('walletmode').textContent=isAdmin()?'محفظة المدير — تُضاف 100,000,000 نقطة تلقائياً كل يوم':'رصيدك الحالي';
  $('role').textContent=profile.role;
  const adminMode=String(profile.role||'').trim().toLowerCase()==='admin';
  const availableTasks=dedupeFacebookPageLikes(tasks.filter(x=>x.status==='open'&&x.creator_id!==user.id&&(adminMode||!profile.country||!Array.isArray(x.target_countries)||x.target_countries.length===0||x.target_countries.includes(profile.country))));
  $('taskcount').textContent=availableTasks.length;
  $('donecount').textContent=subs.filter(x=>x.worker_id===user.id&&x.status==='approved').length;
- $('admintab').classList.toggle('hidden',!adminMode); $('adminMenuCard').classList.toggle('hidden',!adminMode); $('adminMenuCard').style.display=adminMode?'flex':'none'; $('adminAccessBanner').style.display=adminMode?'block':'none'; $('adminQuick').classList.toggle('hidden',!adminMode); document.querySelector('#tabs [data-tab="newtask"]').classList.remove('hidden'); document.querySelector('#tabs [data-tab="submissions"]').classList.remove('hidden');
+ $('admintab').classList.toggle('hidden',!adminMode); $('adminMenuCard').classList.toggle('hidden',!adminMode); $('adminMenuCard').style.display=adminMode?'flex':'none'; $('adminUsersCard').classList.toggle('hidden',!adminMode); $('adminUsersCard').style.display=adminMode?'flex':'none'; $('adminAccessBanner').style.display=adminMode?'block':'none'; $('adminQuick').classList.toggle('hidden',!adminMode); document.querySelector('#tabs [data-tab="newtask"]').classList.remove('hidden'); document.querySelector('#tabs [data-tab="submissions"]').classList.remove('hidden');
  $('language').value=profile.language||'ar';$('country').value=profile.country||'';$('displayName').value=profile.display_name||'';
  renderTasks();renderSubs();renderCompleted();renderTx();renderPosts();renderMyPosts();renderOtherPosts();renderMediaPosts();renderMyPurchases();renderPublicArticles();renderInteractionProofs();refreshIcons();
  if(adminMode)await loadAdmin();refreshIcons();
@@ -827,6 +840,19 @@ window.updateReport=async id=>{
   await loadAdmin();
  }catch(e){note('adminmsg','تعذر تحديث البلاغ: '+e.message,'error')}
 };
+$('saveWeeklyReward').onclick=async()=>{
+ const button=$('saveWeeklyReward'),amount=Number($('weeklyRewardAmount').value);
+ if(!isAdmin())return;
+ if(!Number.isSafeInteger(amount)||amount<1||amount>1000000000){note('weeklyRewardAdminMsg','أدخل عدداً صحيحاً بين 1 و1,000,000,000.','error');return;}
+ button.disabled=true;
+ try{
+  const {error}=await db.from('site_settings').update({weekly_reward_points:amount,updated_at:new Date().toISOString(),updated_by:user.id}).eq('id',true);
+  if(error)throw error;
+  $('weeklyRewardDisplay').textContent=money(amount)+' نقطة';
+  note('weeklyRewardAdminMsg','تم تحديث رصيد الهدية الأسبوعية بنجاح.','success');
+ }catch(e){note('weeklyRewardAdminMsg','تعذر حفظ رصيد الهدية: '+e.message,'error')}
+ finally{button.disabled=false;refreshIcons()}
+};
 function setupContact(){
  const link=$('managerWhatsAppLink'),msg=$('whatsAppSetupMsg');
  if(MANAGER_WHATSAPP){
@@ -909,9 +935,12 @@ async function loadAdmin(){ if(!isAdmin()){ $('admin').classList.add('hidden'); 
   $('adminPurchases').innerHTML=(purchases.data||[]).filter(x=>x.status==='pending').map(x=>'<article class="item"><b>'+esc(x.payment_method)+' · '+money(x.points)+' نقطة</b><div class="muted">'+esc(x.sender_name)+' · '+esc(x.transfer_reference)+'</div><button onclick="window.reviewPurchase(\''+x.id+'\',true)">اعتماد وإضافة النقاط</button> <button class="danger" onclick="window.reviewPurchase(\''+x.id+'\',false)">رفض</button></article>').join('')||'<div class="empty">لا توجد طلبات شراء معلّقة.</div>';
  $('adminArticles').innerHTML=(articles.data||[]).map(a=>'<article class="item">'+esc(a.title)+' · '+(a.published?'منشور':'مسودة')+'</article>').join('');
  renderAdminReports(reports.data||[]);
+ const rewardSettings=await db.from('site_settings').select('weekly_reward_points').eq('id',true).single();
+ if(rewardSettings.error)throw rewardSettings.error;
+ $('weeklyRewardAmount').value=String(rewardSettings.data.weekly_reward_points||500);
  $('adminUsers').innerHTML=people.length?people.map(person=>{const w=ws.find(x=>x.user_id===person.id);const role=String(person.role||'user');const roleAction='';return '<article class="item"><div class="row"><div><b>'+esc(person.role==='admin'?'المدير':(person.display_name||person.email||person.id))+'</b><div class="muted">'+esc(person.role==='admin'?'حساب المدير':(person.phone||person.email||person.id))+' · '+esc(person.country||'الدولة غير محددة')+' · '+date(person.created_at)+'</div></div><span class="pill">'+(role==='admin'?'مدير':'مستخدم')+'</span><strong>'+(money(w?.balance||0)+' نقطة'+(w?.is_unlimited?' · إرسال غير محدود':''))+'</strong></div><div class="actions">'+roleAction+'</div></article>'}).join(''):'<div class="empty">لا يوجد مستخدمون.</div>';
  $('adminLedger').innerHTML=ledger.length?ledger.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,100).map(x=>{const person=people.find(p=>p.id===x.user_id);const actor=people.find(p=>p.id===x.performed_by);return '<article class="item"><div class="row"><b>'+esc(person?.role==='admin'?'المدير':(person?.email||x.user_id))+'</b><span class="pill">'+esc(x.transaction_type)+'</span><b style="color:'+(Number(x.amount)>=0?'#43d6a0':'#ff9aae')+'">'+(Number(x.amount)>0?'+':'')+money(x.amount)+'</b></div><div class="muted">'+esc(x.description||'بدون وصف')+' · المنفذ: '+esc(actor?.role==='admin'?'المدير':(actor?.email||'النظام'))+' · '+date(x.created_at)+'</div></article>'}).join(''):'<div class="empty">لا توجد معاملات مسجلة.</div>';
- $('allcompleted').innerHTML=subs.length?subs.slice().sort((a,b)=>new Date(b.reviewed_at||b.created_at)-new Date(a.reviewed_at||a.created_at)).map(s=>{const task=tasks.find(x=>x.id===s.task_id);const person=people.find(x=>x.id===s.worker_id);return '<article class="item"><b>'+esc(task?.title||'مهمة محذوفة')+'</b> <span class="pill">'+esc(s.status)+'</span><div class="muted">المستخدم: '+esc(person?.role==='admin'?'المدير':(person?.role==='admin'?'المدير':(person?.email||s.worker_id)))+' · أُرسل: '+date(s.created_at)+' · تاريخ المراجعة/الاعتماد: '+date(s.reviewed_at)+'</div><p>'+esc(s.proof_text||'لا يوجد وصف للإثبات')+'</p>'+(s.proof_url?'<a target="_blank" rel="noopener" href="'+esc(s.proof_url)+'">فتح إثبات الإنجاز ↗</a>':'')+'</article>'}).join(''):'<div class="empty">لا توجد إنجازات مسجلة.</div>';
+ $('allcompleted').innerHTML=subs.length?subs.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(s=>{const task=tasks.find(x=>x.id===s.task_id);const person=people.find(x=>x.id===s.worker_id);return '<article class="item"><b>'+esc(task?.title||'مهمة محذوفة')+'</b> <span class="pill">'+esc(s.status)+'</span><div class="muted">اسم المستخدم: '+esc(person?.display_name||'مستخدم')+' · تاريخ ووقت الإنجاز: '+date(s.created_at)+' · تاريخ المراجعة: '+date(s.reviewed_at)+'</div><p>'+esc(s.proof_text||'لا يوجد وصف للإثبات')+'</p>'+(s.proof_url?'<a target="_blank" rel="noopener" href="'+esc(s.proof_url)+'">فتح إثبات الإنجاز ↗</a>':'')+'</article>'}).join(''):'<div class="empty">لا توجد مهام مكتملة مسجلة.</div>';
  $('admintasks').innerHTML=dedupeFacebookPageLikes(tasks).map(t=>'<article class="item"><b>'+esc(t.title)+'</b> <span class="pill">'+esc(t.status)+'</span><div class="muted">'+money(t.points_per_completion)+' نقطة × '+money(t.max_completions)+' · '+date(t.created_at)+'</div><div class="actions">'+(t.status==='open'?'<button class="secondary" onclick="window.taskStatus(\''+t.id+'\',\'paused\')">إيقاف</button>':'')+(t.status==='paused'?'<button onclick="window.taskStatus(\''+t.id+'\',\'open\')">إعادة فتح</button>':'')+(!['cancelled','completed'].includes(t.status)?'<button class="danger" onclick="window.cancelTask(\''+t.id+'\')">إلغاء واسترجاع المتبقي</button>':'')+'</div></article>').join('')||'<div class="empty">لا توجد مهام.</div>';
  const pending=subs.filter(x=>x.status==='pending');
  renderAdminProofs(pending,people);await renderAdminInteractionProofs(people);
@@ -1068,11 +1097,13 @@ $('adjustPointsBtn').onclick=async()=>{const b=$('adjustPointsBtn');b.disabled=t
  note('adminmsg',mode==='subtract'?'تم خصم النقاط وتسجيل العملية.':'تمت إضافة النقاط وتسجيل العملية.','success');
  $('adjustAmount').value='';$('adjustDescription').value='';await load();
 }catch(e){note('adminmsg',e.message,'error')}finally{b.disabled=false;refreshIcons()}};
-const pageNames={proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'تواصل معنا',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
+const pageNames={proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
 let pageTrail=['home'];
 function showPage(page,updateUrl=true){
  window.showPage=showPage;
- if((page==='admin'||page==='adminusers'||page==='proofreview')&&!isAdmin())page='home'; if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
+ if((page==='admin'||page==='adminusers'||page==='proofreview')&&!isAdmin())page='home';
+ if(isAdmin()&&['completed','dailyreward','important','mission','contact','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
+ if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
  document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('hidden',x.id!==page));
  const stats=Array.from($('app').children).find(x=>x.classList.contains('grid')),dashboard=Array.from($('app').children).find(x=>x.classList.contains('panel'));
@@ -1083,7 +1114,12 @@ function showPage(page,updateUrl=true){
  $('tabs').classList.add('hidden');
  $('pagebar').classList.toggle('hidden',home);
  $('pageTitle').textContent=pageNames[page]; if(['posts','myposts','otherposts'].includes(page))refreshCommunityPosts(); $('userbox').classList.remove('hidden'); $('adminPageBtn').classList.toggle('hidden',!isAdmin()||page==='admin');
- document.querySelectorAll('#sectionMenu button[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===page));
+ document.querySelectorAll('#sectionMenu button[data-tab]').forEach(x=>{
+  x.classList.toggle('active',x.dataset.tab===page);
+  const managerOnly=['admin','adminusers'].includes(x.dataset.tab);
+  const userOnly=['completed','dailyreward','important','mission','contact'].includes(x.dataset.tab);
+  x.style.display=(managerOnly&&!isAdmin())||(userOnly&&isAdmin())?'none':'';
+ });
  if(page==='wallet'){ $('walletPageBalance').textContent=$('settingsBalance').textContent; $('walletPageTransactions').innerHTML=$('transactions').innerHTML; }
  if(updateUrl&&location.hash!=='#page='+page){if(pageTrail[pageTrail.length-1]!==page)pageTrail.push(page);history.pushState({page},'', '#page='+encodeURIComponent(page));}
  window.scrollTo({top:0,behavior:'smooth'});
