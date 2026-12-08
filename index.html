@@ -395,10 +395,13 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
   }
 }
 
-/* Nudge the circular masked profile image closer to the left edge. */
-#siteHeader{padding-left:74px!important}
+/* Pin the circular profile image to the actual left side of the header. */
+#siteHeader{position:relative!important;padding-left:86px!important}
+#siteHeader #userbox{position:absolute!important;left:12px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:5}
+#siteHeader #userbox .avatar-trigger{display:block!important}
 @media(max-width:700px){
-  #siteHeader{padding-left:54px!important}
+  #siteHeader{padding-left:76px!important}
+  #siteHeader #userbox{left:8px!important}
 }
 
 /* Hide the content publishing and community-post sections from the VYBORA interface */
