@@ -428,6 +428,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
  <div class="section-grid">
   <button id="adminMenuCard" class="section-card hidden" data-tab="admin"><i data-lucide="crown"></i><span>لوحة المدير</span><small>الإدارة والإحصائيات</small></button>
   <button id="adminUsersCard" class="section-card hidden" data-tab="adminusers"><i data-lucide="users"></i><span>المستخدمون</span><small>الحسابات المسجلة — للمدير فقط</small></button>
+  <button id="adminHelpCard" class="section-card hidden" data-tab="adminhelp"><i data-lucide="hand-helping"></i><span>المساعدة</span><small>إرسال النقاط وتعديل أرصدة المستخدمين</small></button>
   <button class="section-card" data-tab="tasks"><i data-lucide="list-checks"></i><span>التفاعل والمهام</span><small>تصفح منشورات المجتمع أو أنجز المهام الخارجية</small></button>
   <button class="section-card" data-tab="newtask"><i data-lucide="plus-circle"></i><span>نشر طلب تفاعل</span><small>أنشئ طلباً جديداً</small></button>
   <button class="section-card" data-tab="submissions"><i data-lucide="clipboard-check"></i><span>طلبات التحقق</span><small>راجع الطلبات المرسلة</small></button>
@@ -562,7 +563,33 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
  </div>
 </section>
 <section id="admin" class="panel tabpane hidden"><h2><i data-lucide="crown"></i> لوحة المدير</h2><div class="grid"><div class="stat">المستخدمون<b id="susers">0</b></div><div class="stat">المهام<b id="stasks">0</b></div><div class="stat">طلبات التحقق<b id="ssubs">0</b></div><div class="stat">المنشورات<b id="sposts">0</b></div><div class="stat">منشورات الصور والفيديو<b id="smediaPosts">0</b></div><div class="stat">التفاعلات<b id="smediaActions">0</b></div><div class="stat">المشاهدات<b id="smediaViews">0</b></div></div>
-<h3><i data-lucide="send"></i> إرسال النقاط</h3><div class="two"><div><label>بريد المستلم</label><input id="recipient" type="email"></div><div><label>عدد النقاط</label><input id="sendpoints" type="number" min="1"></div></div><label>الوصف</label><input id="senddesc" placeholder="هدية من الإدارة"><div class="actions"><button id="sendpointsbtn"><i data-lucide="send"></i> إرسال النقاط</button></div><div id="adminmsg"></div>
+<h3><i data-lucide="list-checks"></i> إدارة المهام</h3><h3><i data-lucide="list-checks"></i> إدارة المهام</h3><div id="admintasks"></div>
+<h3>إحصائيات المنصة الكاملة</h3>
+<div class="grid"><div class="stat">الإنجازات المقبولة<b id="sapproved">0</b></div><div class="stat">الإنجازات المرفوضة<b id="srejected">0</b></div><div class="stat">المعلّقة<b id="spending">0</b></div><div class="stat">إجمالي النقاط المحوّلة<b id="spoints">0</b></div></div>
+<div class="two"><div class="item"><h3>توزيع المستخدمين حسب الدولة</h3><div id="countryStats"></div></div><div class="item"><h3>توزيع اللغات</h3><div id="languageStats"></div></div></div>
+<h3><i data-lucide="activity"></i> التفاعل وإحصائيات المنصة</h3>
+<div class="grid"><div class="stat">إجمالي التفاعلات<b id="adminTotalInteractions">0</b></div><div class="stat">مشاهدات المنشورات<b id="adminTotalViews">0</b></div><div class="stat">منشورات الوسائط<b id="adminTotalMediaPosts">0</b></div><div class="stat">طلبات الإنجاز<b id="adminTotalSubmissions">0</b></div></div>
+<div class="item"><div class="row"><div><h3>الرسم البياني التفاعلي</h3><p class="muted">غيّر المؤشر لعرض نشاط المنصة خلال آخر 7 أيام.</p></div><select id="adminChartMetric"><option value="subs">طلبات الإنجاز</option><option value="approved">الإنجازات المقبولة</option><option value="transactions">معاملات النقاط</option></select></div><div id="adminActivityChart" style="display:flex;align-items:end;gap:8px;min-height:190px;padding:16px 4px 4px"></div></div>
+<div class="item"><h3>مؤشرات التفاعل التفصيلية</h3><div id="engagementStats"></div></div>
+<div class="item" style="margin:18px 0"><div class="row"><div><h3 style="margin:0">إدارة الحسابات المسجلة</h3><p class="muted">افتح صفحة مستقلة لعرض جميع المستخدمين وأرصدتهم.</p></div><button type="button" class="good" onclick="showPage('adminusers')"><i data-lucide="users"></i> عرض المستخدمين</button></div></div>
+<h3><i data-lucide="gift"></i> إعداد الهدية الأسبوعية</h3>
+<div class="item"><p class="muted">غيّر عدد النقاط فقط. يستطيع المستخدم المطالبة بها مرة واحدة كل 7 أيام.</p>
+<label for="weeklyRewardAmount">عدد نقاط الهدية الأسبوعية</label>
+<input id="weeklyRewardAmount" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="مثلاً 500">
+<div class="actions"><button type="button" class="good" id="saveWeeklyReward">حفظ رصيد الهدية</button></div>
+<div id="weeklyRewardAdminMsg"></div></div>
+<h3>المهام المكتملة للمستخدمين — التقرير المفصل</h3><p class="muted">اسم المستخدم، اسم المهمة، تاريخ ووقت الإرسال، حالة المراجعة وتاريخها.</p><div id="allcompleted"></div>
+
+<h3>مراجعة طلبات الإنجاز المعلّقة</h3><div id="adminsubs"></div><h3><i data-lucide="image-check"></i> مراجعة إثباتات التفاعل (إعجاب وتعليق ومشاركة)</h3><p class="muted">افتح صورة الإثبات ثم اعتمدها أو ارفضها مع كتابة السبب.</p><div id="adminInteractionProofs"><div class="empty">جارٍ تحميل إثباتات التفاعل...</div></div>
+<h3><i data-lucide="alert-circle"></i> البلاغات المستلمة من المستخدمين</h3>
+<p class="muted">راجع البلاغ، حدّث حالته، واكتب ردّ المدير ليظهر لصاحب البلاغ.</p>
+<div id="adminReports"><div class="empty">جارٍ تحميل البلاغات...</div></div>
+
+
+<h3>مراجعة طلبات شراء النقاط</h3><div id="adminPurchases"></div><h3>إضافة مقال للموقع</h3><div class="two"><div><label>عنوان المقال</label><input id="articleTitle" maxlength="160"></div><div><label>الرابط المختصر</label><input id="articleSlug" maxlength="180"></div></div><label>ملخص المقال</label><textarea id="articleExcerpt" maxlength="300"></textarea><label>نص المقال (100 حرف على الأقل)</label><textarea id="articleBody" rows="7"></textarea><label><input id="articlePublished" type="checkbox" style="width:auto"> نشر المقال</label><button id="saveArticle">حفظ المقال</button><div id="articleMsg"></div><div id="adminArticles"></div><h3><i data-lucide="messages-square"></i> إدارة المنشورات</h3><p class="muted">إضافة منشور وحذف أي منشور من المنصة.</p><div id="adminposts"></div></section>
+<section id="adminhelp" class="panel tabpane hidden">
+ <div class="pagebar"><div><div class="muted">VYBORA / أدوات المدير</div><h2><i data-lucide="hand-helping"></i> المساعدة</h2><p class="muted">إدارة أرصدة المستخدمين وإرسال النقاط ومتابعة جميع العمليات.</p></div><div class="actions"><button type="button" class="secondary" onclick="showPage('admin')">← العودة إلى لوحة المدير</button></div></div>
+ <h3><i data-lucide="send"></i> إرسال النقاط</h3><div class="two"><div><label>بريد المستلم</label><input id="recipient" type="email"></div><div><label>عدد النقاط</label><input id="sendpoints" type="number" min="1"></div></div><label>الوصف</label><input id="senddesc" placeholder="هدية من الإدارة"><div class="actions"><button id="sendpointsbtn"><i data-lucide="send"></i> إرسال النقاط</button></div><div id="adminmsg"></div>
 <h3><i data-lucide="sliders-horizontal"></i> تعديل رصيد المستخدم</h3>
 <div class="two">
  <div><label>بريد المستخدم</label><input id="adjustRecipient" type="email" placeholder="user@example.com"></div>
@@ -572,31 +599,11 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 </div>
 <div class="actions"><button id="adjustPointsBtn" type="button">تنفيذ تعديل الرصيد</button></div>
 <p class="muted">كل تعديل يُسجّل في سجل معاملات المستخدم. لا يمكن خصم رصيد غير متوفر أو تعديل محفظة المدير غير المحدودة.</p>
-<h3><i data-lucide="list-checks"></i> إدارة المهام</h3><div id="admintasks"></div>
-<h3>إحصائيات المنصة الكاملة</h3>
-<div class="grid"><div class="stat">الإنجازات المقبولة<b id="sapproved">0</b></div><div class="stat">الإنجازات المرفوضة<b id="srejected">0</b></div><div class="stat">المعلّقة<b id="spending">0</b></div><div class="stat">إجمالي النقاط المحوّلة<b id="spoints">0</b></div></div>
-<div class="two"><div class="item"><h3>توزيع المستخدمين حسب الدولة</h3><div id="countryStats"></div></div><div class="item"><h3>توزيع اللغات</h3><div id="languageStats"></div></div></div>
-<h3><i data-lucide="activity"></i> التفاعل وإحصائيات المنصة</h3>
-<div class="grid"><div class="stat">إجمالي التفاعلات<b id="adminTotalInteractions">0</b></div><div class="stat">مشاهدات المنشورات<b id="adminTotalViews">0</b></div><div class="stat">منشورات الوسائط<b id="adminTotalMediaPosts">0</b></div><div class="stat">طلبات الإنجاز<b id="adminTotalSubmissions">0</b></div></div>
-<div class="item"><div class="row"><div><h3>الرسم البياني التفاعلي</h3><p class="muted">غيّر المؤشر لعرض نشاط المنصة خلال آخر 7 أيام.</p></div><select id="adminChartMetric"><option value="subs">طلبات الإنجاز</option><option value="approved">الإنجازات المقبولة</option><option value="transactions">معاملات النقاط</option></select></div><div id="adminActivityChart" style="display:flex;align-items:end;gap:8px;min-height:190px;padding:16px 4px 4px"></div></div>
-<div class="item"><h3>مؤشرات التفاعل التفصيلية</h3><div id="engagementStats"></div></div>
-<h3><i data-lucide="wallet"></i> محفظة المدير</h3><div class="item"><div class="row"><div><b>رصيد المدير</b><p class="muted">محفظة إدارية مستقلة بصلاحية غير محدودة</p></div><span class="pill" id="adminWalletStatus">غير محدود</span></div><div class="grid"><div class="stat">حالة المحفظة<b id="adminWalletBalance">غير محدود</b></div><div class="stat">عمليات المدير<b id="adminWalletTransactions">0</b></div></div><p class="muted">لا تُخصم نقاط المهام من محفظة المدير، ويمكن للمدير إرسال النقاط للمستخدمين من قسم إرسال النقاط.</p></div>
-<div class="item" style="margin:18px 0"><div class="row"><div><h3 style="margin:0">إدارة الحسابات المسجلة</h3><p class="muted">افتح صفحة مستقلة لعرض جميع المستخدمين وأرصدتهم.</p></div><button type="button" class="good" onclick="showPage('adminusers')"><i data-lucide="users"></i> عرض المستخدمين</button></div></div>
-<h3><i data-lucide="gift"></i> إعداد الهدية الأسبوعية</h3>
-<div class="item"><p class="muted">غيّر عدد النقاط فقط. يستطيع المستخدم المطالبة بها مرة واحدة كل 7 أيام.</p>
-<label for="weeklyRewardAmount">عدد نقاط الهدية الأسبوعية</label>
-<input id="weeklyRewardAmount" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="مثلاً 500">
-<div class="actions"><button type="button" class="good" id="saveWeeklyReward">حفظ رصيد الهدية</button></div>
-<div id="weeklyRewardAdminMsg"></div></div>
-<h3>المهام المكتملة للمستخدمين — التقرير المفصل</h3><p class="muted">اسم المستخدم، اسم المهمة، تاريخ ووقت الإرسال، حالة المراجعة وتاريخها.</p><div id="allcompleted"></div>
-<h3>سجل معاملات النقاط للمنصة</h3><div id="adminLedger"></div>
-<h3>مراجعة طلبات الإنجاز المعلّقة</h3><div id="adminsubs"></div><h3><i data-lucide="image-check"></i> مراجعة إثباتات التفاعل (إعجاب وتعليق ومشاركة)</h3><p class="muted">افتح صورة الإثبات ثم اعتمدها أو ارفضها مع كتابة السبب.</p><div id="adminInteractionProofs"><div class="empty">جارٍ تحميل إثباتات التفاعل...</div></div>
-<h3><i data-lucide="alert-circle"></i> البلاغات المستلمة من المستخدمين</h3>
-<p class="muted">راجع البلاغ، حدّث حالته، واكتب ردّ المدير ليظهر لصاحب البلاغ.</p>
-<div id="adminReports"><div class="empty">جارٍ تحميل البلاغات...</div></div>
 
+ <h3><i data-lucide="wallet"></i> محفظة المدير</h3><div class="item"><div class="row"><div><b>رصيد المدير</b><p class="muted">محفظة إدارية مستقلة بصلاحية غير محدودة</p></div><span class="pill" id="adminWalletStatus">غير محدود</span></div><div class="grid"><div class="stat">حالة المحفظة<b id="adminWalletBalance">غير محدود</b></div><div class="stat">عمليات المدير<b id="adminWalletTransactions">0</b></div></div><p class="muted">لا تُخصم نقاط المهام من محفظة المدير، ويمكن للمدير إرسال النقاط للمستخدمين من قسم إرسال النقاط.</p></div>
 
-<h3>مراجعة طلبات شراء النقاط</h3><div id="adminPurchases"></div><h3>إضافة مقال للموقع</h3><div class="two"><div><label>عنوان المقال</label><input id="articleTitle" maxlength="160"></div><div><label>الرابط المختصر</label><input id="articleSlug" maxlength="180"></div></div><label>ملخص المقال</label><textarea id="articleExcerpt" maxlength="300"></textarea><label>نص المقال (100 حرف على الأقل)</label><textarea id="articleBody" rows="7"></textarea><label><input id="articlePublished" type="checkbox" style="width:auto"> نشر المقال</label><button id="saveArticle">حفظ المقال</button><div id="articleMsg"></div><div id="adminArticles"></div><h3><i data-lucide="messages-square"></i> إدارة المنشورات</h3><p class="muted">إضافة منشور وحذف أي منشور من المنصة.</p><div id="adminposts"></div></section>
+ <h3><i data-lucide="history"></i> سجل معاملات النقاط للمنصة</h3><div id="adminLedger"></div>
+</section>
 <section id="adminusers" class="panel tabpane hidden"><div class="pagebar"><div><div class="muted">VYBORA / إدارة المدير</div><h2>الحسابات المسجلة</h2><p class="muted">هذه المعلومات تظهر للمدير فقط.</p></div><div class="actions"><button type="button" class="secondary" onclick="showPage('admin')">← العودة إلى لوحة المدير</button></div></div><div id="adminUsers"><div class="empty">جارٍ تحميل الحسابات...</div></div></section>
 <section id="proofreview" class="panel tabpane hidden">
  <div class="pagebar"><div><h2>مراجعة إثبات المكافأة الفورية</h2><p class="muted">صفحة مستقلة لمراجعة Screenshot قبل تثبيت المكافأة نهائياً.</p></div><div class="actions"><button type="button" class="secondary" onclick="showPage('admin')">العودة إلى لوحة المدير</button></div></div>
@@ -637,6 +644,8 @@ async function load(){
  $('adminMenuCard').style.display=earlyAdmin?'flex':'none';
  $('adminUsersCard').classList.toggle('hidden',!earlyAdmin);
  $('adminUsersCard').style.display=earlyAdmin?'flex':'none';
+ $('adminHelpCard').classList.toggle('hidden',!earlyAdmin);
+ $('adminHelpCard').style.display=earlyAdmin?'flex':'none';
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(card=>{
   if(['completed','dailyreward','important','mission','contact'].includes(card.dataset.tab))card.style.display=earlyAdmin?'none':'';
  });
@@ -667,7 +676,7 @@ async function load(){
  const availableTasks=dedupeFacebookPageLikes(tasks.filter(x=>x.status==='open'&&x.creator_id!==user.id&&(adminMode||!profile.country||!Array.isArray(x.target_countries)||x.target_countries.length===0||x.target_countries.includes(profile.country))));
  $('taskcount').textContent=availableTasks.length;
  $('donecount').textContent=subs.filter(x=>x.worker_id===user.id&&x.status==='approved').length;
- $('admintab').classList.toggle('hidden',!adminMode); $('adminMenuCard').classList.toggle('hidden',!adminMode); $('adminMenuCard').style.display=adminMode?'flex':'none'; $('adminUsersCard').classList.toggle('hidden',!adminMode); $('adminUsersCard').style.display=adminMode?'flex':'none'; $('adminAccessBanner').style.display=adminMode?'block':'none'; $('adminQuick').classList.toggle('hidden',!adminMode); document.querySelector('#tabs [data-tab="newtask"]').classList.remove('hidden'); document.querySelector('#tabs [data-tab="submissions"]').classList.remove('hidden');
+ $('admintab').classList.toggle('hidden',!adminMode); $('adminMenuCard').classList.toggle('hidden',!adminMode); $('adminMenuCard').style.display=adminMode?'flex':'none'; $('adminUsersCard').classList.toggle('hidden',!adminMode); $('adminUsersCard').style.display=adminMode?'flex':'none'; $('adminHelpCard').classList.toggle('hidden',!adminMode); $('adminHelpCard').style.display=adminMode?'flex':'none'; $('adminAccessBanner').style.display=adminMode?'block':'none'; $('adminQuick').classList.toggle('hidden',!adminMode); document.querySelector('#tabs [data-tab="newtask"]').classList.remove('hidden'); document.querySelector('#tabs [data-tab="submissions"]').classList.remove('hidden');
  $('language').value=profile.language||'ar';$('country').value=profile.country||'';$('displayName').value=profile.display_name||'';
  renderTasks();renderSubs();renderCompleted();renderTx();renderPosts();renderMyPosts();renderOtherPosts();renderMediaPosts();renderMyPurchases();renderPublicArticles();renderInteractionProofs();refreshIcons();
  if(adminMode)await loadAdmin();refreshIcons();
@@ -1100,11 +1109,11 @@ $('adjustPointsBtn').onclick=async()=>{const b=$('adjustPointsBtn');b.disabled=t
  note('adminmsg',mode==='subtract'?'تم خصم النقاط وتسجيل العملية.':'تمت إضافة النقاط وتسجيل العملية.','success');
  $('adjustAmount').value='';$('adjustDescription').value='';await load();
 }catch(e){note('adminmsg',e.message,'error')}finally{b.disabled=false;refreshIcons()}};
-const pageNames={proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
+const pageNames={adminhelp:'المساعدة وإدارة النقاط',proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
 let pageTrail=['home'];
 function showPage(page,updateUrl=true){
  window.showPage=showPage;
- if((page==='admin'||page==='adminusers'||page==='proofreview')&&!isAdmin())page='home';
+ if((page==='admin'||page==='adminusers'||page==='adminhelp'||page==='proofreview')&&!isAdmin())page='home';
  if(isAdmin()&&['completed','dailyreward','important','mission','contact','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
  if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
@@ -1119,7 +1128,7 @@ function showPage(page,updateUrl=true){
  $('pageTitle').textContent=pageNames[page]; if(['posts','myposts','otherposts'].includes(page))refreshCommunityPosts(); $('userbox').classList.remove('hidden'); $('adminPageBtn').classList.toggle('hidden',!isAdmin()||page==='admin');
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(x=>{
   x.classList.toggle('active',x.dataset.tab===page);
-  const managerOnly=['admin','adminusers'].includes(x.dataset.tab);
+  const managerOnly=['admin','adminusers','adminhelp'].includes(x.dataset.tab);
   const userOnly=['completed','dailyreward','important','mission','contact'].includes(x.dataset.tab);
   x.style.display=(managerOnly&&!isAdmin())||(userOnly&&isAdmin())?'none':'';
  });
