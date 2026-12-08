@@ -444,7 +444,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
   <button class="section-card" data-tab="settings"><i data-lucide="settings"></i><span>الإعدادات</span><small>إعدادات الحساب والخروج</small></button>
   <button class="section-card" data-tab="important"><i data-lucide="alert-triangle"></i><span>تنبيه مهم جداً</span><small>القوانين والعقوبات والإثباتات والاعتراضات</small></button>
   <button class="section-card" data-tab="mission"><i data-lucide="heart-handshake"></i><span>دور المنصة</span><small>رؤيتنا وهدفنا في بناء مجتمع تفاعلي صادق</small></button>
-  <button class="section-card" data-tab="contact"><i data-lucide="life-buoy"></i><span>حلول</span><small>المساعدة والبلاغات والتواصل عبر واتساب</small></button>
+  <button class="section-card" data-tab="contact"><i data-lucide="life-buoy"></i><span>حلول</span><small>إرسال الشكاوى والبلاغات ومتابعتها مع الإدارة</small></button>
  </div>
 </section>
 <div class="pagebar hidden" id="pagebar"><div><div class="muted">VYBORA / الصفحات</div><h2 id="pageTitle">الرئيسية</h2></div><div class="actions"><button type="button" class="good hidden" id="adminPageBtn">♛ لوحة المدير</button><button type="button" class="secondary" id="backPageBtn">← رجوع</button><button type="button" class="secondary" id="homePageBtn">⌂ الرئيسية</button></div></div>
@@ -539,30 +539,28 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
  </article>
 </section>
 <section id="contact" class="panel tabpane hidden">
- <h2><i data-lucide="life-buoy"></i> حلول</h2>
- <p class="muted">اختر الطريقة المناسبة للتواصل مع إدارة VYBORA.</p>
- <div class="two">
-  <article class="item">
-   <h3><i data-lucide="message-circle" style="color:#43d6a0"></i> اتصل بنا عبر واتساب</h3>
-   <p class="muted">تواصل مباشرة مع المدير عبر واتساب للاستفسارات والمساعدة.</p>
-   <a id="managerWhatsAppLink" class="button-link" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-flex;padding:11px 16px;border-radius:12px;background:#174c49;color:#c7fff0;text-decoration:none;font-weight:800">فتح محادثة واتساب</a>
-   <div id="whatsAppSetupMsg" class="muted" style="margin-top:9px">سيتم تفعيل رقم المدير بعد إضافته.</div>
-  </article>
-  <article class="item">
-   <h3><i data-lucide="alert-circle" style="color:#ff6b85"></i> الإبلاغ عن مشكلة</h3>
-   <p class="muted">أرسل بلاغاً إلى المدير، وسيظهر مباشرة في لوحة تحكمه.</p>
-   <form id="userReportForm">
-    <label for="reportCategory">نوع البلاغ</label>
-    <select id="reportCategory" required>
-     <option value="مشكلة تقنية">مشكلة تقنية</option><option value="مشكلة في النقاط والمحفظة">مشكلة في النقاط والمحفظة</option><option value="مشكلة في المهام">مشكلة في المهام</option><option value="بلاغ عن مستخدم">بلاغ عن مستخدم</option><option value="اقتراح أو طلب">اقتراح أو طلب</option><option value="أخرى">أخرى</option>
-    </select>
-    <label for="reportSubject">عنوان البلاغ</label><input id="reportSubject" maxlength="160" required placeholder="اكتب عنواناً مختصراً للمشكلة">
-    <label for="reportMessage">اشرح المشكلة</label><textarea id="reportMessage" maxlength="3000" minlength="10" required placeholder="اكتب تفاصيل المشكلة بوضوح (10 أحرف على الأقل)"></textarea>
-    <div class="actions"><button id="sendUserReport" type="submit"><i data-lucide="send"></i> إرسال البلاغ</button></div>
-    <div id="userReportMsg"></div>
-   </form>
-  </article>
- </div>
+ <div class="pagebar"><div><h2><i data-lucide="life-buoy"></i> الحلول والشكاوى والبلاغات</h2><p class="muted">أرسل شكوى أو بلاغاً إلى إدارة VYBORA، وستتم مراجعته من خلال لوحة المدير.</p></div></div>
+ <article class="item">
+  <h3><i data-lucide="messages-square"></i> إرسال شكوى أو بلاغ</h3>
+  <p class="muted">اختر نوع الطلب، واكتب عنواناً واضحاً وتفاصيل كافية لمساعدة الإدارة على مراجعة الموضوع.</p>
+  <form id="userReportForm">
+   <label for="reportCategory">نوع الطلب</label>
+   <select id="reportCategory" required>
+    <option value="شكوى عامة">شكوى عامة</option>
+    <option value="شكوى تقنية">شكوى تقنية</option>
+    <option value="شكوى بخصوص النقاط والمحفظة">شكوى بخصوص النقاط والمحفظة</option>
+    <option value="شكوى بخصوص المهام">شكوى بخصوص المهام</option>
+    <option value="بلاغ عن مستخدم">بلاغ عن مستخدم</option>
+    <option value="بلاغ عن محتوى مخالف">بلاغ عن محتوى مخالف</option>
+    <option value="اقتراح أو طلب">اقتراح أو طلب</option>
+    <option value="أخرى">أخرى</option>
+   </select>
+   <label for="reportSubject">عنوان الشكوى أو البلاغ</label><input id="reportSubject" maxlength="160" required placeholder="اكتب عنواناً مختصراً">
+   <label for="reportMessage">التفاصيل</label><textarea id="reportMessage" maxlength="3000" minlength="10" required placeholder="اشرح الشكوى أو البلاغ بوضوح (10 أحرف على الأقل)"></textarea>
+   <div class="actions"><button id="sendUserReport" type="submit"><i data-lucide="send"></i> إرسال إلى الإدارة</button></div>
+   <div id="userReportMsg"></div>
+  </form>
+ </article>
 </section>
 <section id="adminstats" class="panel tabpane hidden"><div class="pagebar"><div><div class="muted">VYBORA / إدارة المدير</div><h2><i data-lucide="chart-no-axes-combined"></i> إحصائيات المنصة</h2><p class="muted">نظرة شاملة على المستخدمين والمهام والتفاعل ونشاط المنصة.</p></div><button type="button" class="secondary" onclick="showPage('home')"><i data-lucide="arrow-right"></i> رجوع</button></div><div class="grid"><div class="stat">المستخدمون<b id="susers">0</b></div><div class="stat">المهام<b id="stasks">0</b></div><div class="stat">طلبات التحقق<b id="ssubs">0</b></div><div class="stat">المنشورات<b id="sposts">0</b></div><div class="stat">منشورات الصور والفيديو<b id="smediaPosts">0</b></div><div class="stat">التفاعلات<b id="smediaActions">0</b></div><div class="stat">المشاهدات<b id="smediaViews">0</b></div></div>
 <h3><i data-lucide="list-checks"></i> إدارة المهام</h3><h3><i data-lucide="list-checks"></i> إدارة المهام</h3><div id="admintasks"></div>
@@ -869,16 +867,6 @@ $('saveWeeklyReward').onclick=async()=>{
  }catch(e){note('weeklyRewardAdminMsg','تعذر حفظ رصيد الهدية: '+e.message,'error')}
  finally{button.disabled=false;refreshIcons()}
 };
-function setupContact(){
- const link=$('managerWhatsAppLink'),msg=$('whatsAppSetupMsg');
- if(MANAGER_WHATSAPP){
-  link.href='https://wa.me/'+MANAGER_WHATSAPP.replace(/^00/,'');
-  link.style.pointerEvents='auto';link.style.opacity='1';msg.textContent='رقم واتساب المدير: '+MANAGER_WHATSAPP;
- }else{
-  link.href='#';link.style.pointerEvents='none';link.style.opacity='.5';
-  msg.textContent='رقم واتساب المدير لم يضف بعد. أرسل الرقم لإكمال التفعيل.';
- }
-}
 $('userReportForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const button=$('sendUserReport');button.disabled=true;
@@ -899,7 +887,6 @@ $('userReportForm').addEventListener('submit',async e=>{
  }catch(err){note('userReportMsg','تعذر إرسال البلاغ: '+err.message,'error')}
  finally{button.disabled=false;refreshIcons()}
 });
-setupContact();
 async function loadAdmin(){ if(!isAdmin()){ $('admin').classList.add('hidden'); $('admintab').classList.add('hidden'); return; } const [u,t,s,p,profiles,wallets,transactions,purchases,articles,mpc,mic,mvc,reports]= (await Promise.allSettled([
   db.from('profiles').select('id',{count:'exact',head:true}),
   db.from('tasks').select('id',{count:'exact',head:true}),
