@@ -1000,7 +1000,7 @@ function refreshInteractionOptions(){
  $('taction').innerHTML=actions.map(a=>'<option value="'+a+'">'+a+'</option>').join('');
  syncTaskReward();
 }
-function syncTaskReward(){const follow=$('taction').value==='متابعة حساب';if(follow)$('tpoints').value='20';else if($('tpoints').value==='20')$('tpoints').value='1';$('tpoints').disabled=follow;}
+function syncTaskReward(){const follow=$('taction').value==='متابعة حساب';if(follow)$('tpoints').value='20';else if($('tpoints').value==='20')$('tpoints').value='1';$('tpoints').disabled=follow;updateTaskCostPreview();}
 $('tplatform').onchange=refreshInteractionOptions;$('taction').onchange=syncTaskReward;refreshInteractionOptions();
 let previousCountrySelection=['ALL'];
 $('tcountries').addEventListener('change',()=>{const select=$('tcountries'),selected=Array.from(select.selectedOptions).map(o=>o.value),added=selected.filter(v=>!previousCountrySelection.includes(v));if(added.includes('ALL')){Array.from(select.options).forEach(o=>o.selected=o.value==='ALL')}else if(added.length){const all=select.querySelector('option[value="ALL"]');if(all)all.selected=false}previousCountrySelection=Array.from(select.selectedOptions).map(o=>o.value)});
