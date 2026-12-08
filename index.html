@@ -380,6 +380,16 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 @media(max-width:620px){.section-menu{padding:15px 12px;border-radius:18px}.section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.section-card{min-height:118px!important;padding:13px 8px!important}.section-card span{font-size:14px}.section-card small{font-size:11px}}
 @media(max-width:360px){.section-grid{grid-template-columns:1fr 1fr}.section-card{min-height:108px!important}}
 
+
+/* Hide the content publishing and community-post sections from the VYBORA interface */
+#sectionMenu [data-tab="publish"],
+#sectionMenu [data-tab="posts"],
+#sectionMenu [data-tab="myposts"],
+#sectionMenu [data-tab="otherposts"],
+#publish,
+#posts,
+#myposts,
+#otherposts { display:none !important; }
 </style>
   <meta name="google-site-verification" content="dd99ZkNC1PAl_qMSXr9u7t4SSb16fVZsIgJijNqVxf4" />
 </head>
