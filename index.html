@@ -430,6 +430,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
   <button id="adminUsersCard" class="section-card hidden" data-tab="adminusers"><i data-lucide="users"></i><span>المستخدمون</span><small>الحسابات المسجلة — للمدير فقط</small></button>
   <button id="adminHelpCard" class="section-card hidden" data-tab="adminhelp"><i data-lucide="hand-helping"></i><span>المساعدة</span><small>إرسال النقاط وتعديل أرصدة المستخدمين</small></button>
   <button id="adminStatsCard" class="section-card hidden" data-tab="adminstats"><i data-lucide="chart-no-axes-combined"></i><span>إحصائيات المنصة</span><small>المؤشرات والرسوم البيانية ونشاط المنصة</small></button>
+  <button id="adminCompletedCard" class="section-card hidden" data-tab="admincompleted"><i data-lucide="clipboard-check"></i><span>المهام المكتملة للمستخدمين</span><small>سجل إنجازات المستخدمين وحالات الإثبات</small></button>
   <button class="section-card" data-tab="tasks"><i data-lucide="list-checks"></i><span>التفاعل والمهام</span><small>تصفح منشورات المجتمع أو أنجز المهام الخارجية</small></button>
   <button class="section-card" data-tab="newtask"><i data-lucide="plus-circle"></i><span>نشر طلب تفاعل</span><small>أنشئ طلباً جديداً</small></button>
   <button class="section-card" data-tab="submissions"><i data-lucide="clipboard-check"></i><span>طلبات التحقق</span><small>راجع الطلبات المرسلة</small></button>
@@ -580,7 +581,6 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 <input id="weeklyRewardAmount" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="مثلاً 500">
 <div class="actions"><button type="button" class="good" id="saveWeeklyReward">حفظ رصيد الهدية</button></div>
 <div id="weeklyRewardAdminMsg"></div></div>
-<h3>المهام المكتملة للمستخدمين — التقرير المفصل</h3><p class="muted">اسم المستخدم، اسم المهمة، تاريخ ووقت الإرسال، حالة المراجعة وتاريخها.</p><div id="allcompleted"></div>
 
 <h3>مراجعة طلبات الإنجاز المعلّقة</h3><div id="adminsubs"></div><h3><i data-lucide="image-check"></i> مراجعة إثباتات التفاعل (إعجاب وتعليق ومشاركة)</h3><p class="muted">افتح صورة الإثبات ثم اعتمدها أو ارفضها مع كتابة السبب.</p><div id="adminInteractionProofs"><div class="empty">جارٍ تحميل إثباتات التفاعل...</div></div>
 <h3><i data-lucide="alert-circle"></i> البلاغات المستلمة من المستخدمين</h3>
@@ -607,6 +607,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
  <h3><i data-lucide="history"></i> سجل معاملات النقاط للمنصة</h3><div id="adminLedger"></div>
 </section>
 <section id="adminusers" class="panel tabpane hidden"><div class="pagebar"><div><div class="muted">VYBORA / إدارة المدير</div><h2>الحسابات المسجلة</h2><p class="muted">هذه المعلومات تظهر للمدير فقط.</p></div><div class="actions"><button type="button" class="secondary" onclick="showPage('admin')">← العودة إلى لوحة المدير</button></div></div><div id="adminUsers"><div class="empty">جارٍ تحميل الحسابات...</div></div></section>
+<section id="admincompleted" class="panel tabpane hidden"><div class="pagebar"><div><div class="muted">VYBORA / تقارير المدير</div><h2><i data-lucide="clipboard-check"></i> المهام المكتملة للمستخدمين</h2><p class="muted">السجل المفصل لإنجازات المستخدمين وحالات مراجعة الإثباتات.</p></div><div class="actions"><button type="button" class="secondary" onclick="showPage('admin')">← العودة إلى لوحة المدير</button></div></div><div class="grid"><div class="stat">إجمالي السجلات<b id="adminCompletedTotal">0</b></div><div class="stat">مقبولة<b id="adminCompletedApproved">0</b></div><div class="stat">قيد المراجعة<b id="adminCompletedPending">0</b></div><div class="stat">مرفوضة<b id="adminCompletedRejected">0</b></div></div><div id="allcompleted"><div class="empty">جارٍ تحميل سجل المهام...</div></div></section>
 <section id="proofreview" class="panel tabpane hidden">
  <div class="pagebar"><div><h2>مراجعة إثبات المكافأة الفورية</h2><p class="muted">صفحة مستقلة لمراجعة Screenshot قبل تثبيت المكافأة نهائياً.</p></div><div class="actions"><button type="button" class="secondary" onclick="showPage('admin')">العودة إلى لوحة المدير</button></div></div>
  <div id="proofReviewContent"><div class="empty">اختر إثباتاً من قائمة المراجعة.</div></div>
@@ -647,7 +648,8 @@ async function load(){
  $('adminUsersCard').classList.toggle('hidden',!earlyAdmin);
  $('adminUsersCard').style.display=earlyAdmin?'flex':'none';
  $('adminHelpCard').classList.toggle('hidden',!earlyAdmin);
- $('adminHelpCard').style.display=earlyAdmin?'flex':'none';
+$('adminHelpCard').style.display=earlyAdmin?'flex':'none';
+ $('adminCompletedCard').classList.toggle('hidden',!earlyAdmin);$('adminCompletedCard').style.display=earlyAdmin?'flex':'none';
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(card=>{
   if(['completed','dailyreward','important','mission','contact'].includes(card.dataset.tab))card.style.display=earlyAdmin?'none':'';
  });
@@ -954,7 +956,9 @@ async function loadAdmin(){ if(!isAdmin()){ $('admin').classList.add('hidden'); 
  $('weeklyRewardAmount').value=String(rewardSettings.data.weekly_reward_points||500);
  $('adminUsers').innerHTML=people.length?people.map(person=>'<article class="item"><div class="row"><b>'+esc(person.role==='admin'?'المدير':(person.display_name||'مستخدم بدون اسم'))+'</b><span class="pill">'+(person.role==='admin'?'مدير':'مستخدم')+'</span></div></article>').join(''):'<div class="empty">لا يوجد مستخدمون.</div>';
  $('adminLedger').innerHTML=ledger.length?ledger.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,100).map(x=>{const person=people.find(p=>p.id===x.user_id);const actor=people.find(p=>p.id===x.performed_by);return '<article class="item"><div class="row"><b>'+esc(person?.role==='admin'?'المدير':(person?.email||x.user_id))+'</b><span class="pill">'+esc(x.transaction_type)+'</span><b style="color:'+(Number(x.amount)>=0?'#43d6a0':'#ff9aae')+'">'+(Number(x.amount)>0?'+':'')+money(x.amount)+'</b></div><div class="muted">'+esc(x.description||'بدون وصف')+' · المنفذ: '+esc(actor?.role==='admin'?'المدير':(actor?.email||'النظام'))+' · '+date(x.created_at)+'</div></article>'}).join(''):'<div class="empty">لا توجد معاملات مسجلة.</div>';
- $('allcompleted').innerHTML=subs.length?subs.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(s=>{const task=tasks.find(x=>x.id===s.task_id);const person=people.find(x=>x.id===s.worker_id);return '<article class="item"><b>'+esc(task?.title||'مهمة محذوفة')+'</b> <span class="pill">'+esc(s.status)+'</span><div class="muted">اسم المستخدم: '+esc(person?.display_name||'مستخدم')+' · تاريخ ووقت الإنجاز: '+date(s.created_at)+' · تاريخ المراجعة: '+date(s.reviewed_at)+'</div><p>'+esc(s.proof_text||'لا يوجد وصف للإثبات')+'</p>'+(s.proof_url?'<a target="_blank" rel="noopener" href="'+esc(s.proof_url)+'">فتح إثبات الإنجاز ↗</a>':'')+'</article>'}).join(''):'<div class="empty">لا توجد مهام مكتملة مسجلة.</div>';
+  const completedSorted=subs.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  $('adminCompletedTotal').textContent=money(completedSorted.length);$('adminCompletedApproved').textContent=money(completedSorted.filter(x=>x.status==='approved').length);$('adminCompletedPending').textContent=money(completedSorted.filter(x=>x.status==='pending').length);$('adminCompletedRejected').textContent=money(completedSorted.filter(x=>x.status==='rejected').length);
+  $('allcompleted').innerHTML=completedSorted.length?completedSorted.map(s=>{const task=tasks.find(x=>x.id===s.task_id);const person=people.find(x=>x.id===s.worker_id);return '<article class="item"><b>'+esc(task?.title||'مهمة محذوفة')+'</b> <span class="pill">'+esc(s.status==='approved'?'مقبولة':s.status==='pending'?'قيد المراجعة':s.status==='rejected'?'مرفوضة':s.status)+'</span><div class="muted">اسم المستخدم: '+esc(person?.display_name||'مستخدم')+' · تاريخ ووقت الإنجاز: '+date(s.created_at)+' · تاريخ المراجعة: '+date(s.reviewed_at)+'</div><p>'+esc(s.proof_text||'لا يوجد وصف للإثبات')+'</p>'+(s.proof_url?'<a target="_blank" rel="noopener" href="'+esc(s.proof_url)+'">فتح إثبات الإنجاز ↗</a>':'')+'</article>'}).join(''):'<div class="empty">لا توجد مهام مكتملة مسجلة.</div>';
  $('admintasks').innerHTML=dedupeFacebookPageLikes(tasks).map(t=>'<article class="item"><b>'+esc(t.title)+'</b> <span class="pill">'+esc(t.status)+'</span><div class="muted">'+money(t.points_per_completion)+' نقطة × '+money(t.max_completions)+' · '+date(t.created_at)+'</div><div class="actions">'+(t.status==='open'?'<button class="secondary" onclick="window.taskStatus(\''+t.id+'\',\'paused\')">إيقاف</button>':'')+(t.status==='paused'?'<button onclick="window.taskStatus(\''+t.id+'\',\'open\')">إعادة فتح</button>':'')+(!['cancelled','completed'].includes(t.status)?'<button class="danger" onclick="window.cancelTask(\''+t.id+'\')">إلغاء واسترجاع المتبقي</button>':'')+'</div></article>').join('')||'<div class="empty">لا توجد مهام.</div>';
  const pending=subs.filter(x=>x.status==='pending');
  renderAdminProofs(pending,people);await renderAdminInteractionProofs(people);
@@ -1111,11 +1115,11 @@ $('adjustPointsBtn').onclick=async()=>{const b=$('adjustPointsBtn');b.disabled=t
  note('adminmsg',mode==='subtract'?'تم خصم النقاط وتسجيل العملية.':'تمت إضافة النقاط وتسجيل العملية.','success');
  $('adjustAmount').value='';$('adjustDescription').value='';await load();
 }catch(e){note('adminmsg',e.message,'error')}finally{b.disabled=false;refreshIcons()}};
-const pageNames={adminstats:'إحصائيات المنصة',adminhelp:'المساعدة وإدارة النقاط',proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
+const pageNames={admincompleted:'المهام المكتملة للمستخدمين',adminstats:'إحصائيات المنصة',adminhelp:'المساعدة وإدارة النقاط',proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
 let pageTrail=['home'];
 function showPage(page,updateUrl=true){
  window.showPage=showPage;
- if((page==='admin'||page==='adminusers'||page==='adminhelp'||page==='adminstats'||page==='proofreview')&&!isAdmin())page='home';
+if((page==='admin'||page==='adminusers'||page==='admincompleted'
  if(isAdmin()&&['completed','dailyreward','important','mission','contact','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
  if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
@@ -1130,7 +1134,7 @@ function showPage(page,updateUrl=true){
  $('pageTitle').textContent=pageNames[page]; if(['posts','myposts','otherposts'].includes(page))refreshCommunityPosts(); $('userbox').classList.remove('hidden'); $('adminPageBtn').classList.toggle('hidden',!isAdmin()||page==='admin');
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(x=>{
   x.classList.toggle('active',x.dataset.tab===page);
-  const managerOnly=['admin','adminusers','adminhelp','adminstats'].includes(x.dataset.tab);
+const managerOnly=['admin','adminusers','adminhelp','adminstats','admincompleted'].includes(x.dataset.tab);
   const userOnly=['completed','dailyreward','important','mission','contact'].includes(x.dataset.tab);
   x.style.display=(managerOnly&&!isAdmin())||(userOnly&&isAdmin())?'none':'';
  });
