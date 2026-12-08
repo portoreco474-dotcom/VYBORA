@@ -1071,6 +1071,7 @@ $('adjustPointsBtn').onclick=async()=>{const b=$('adjustPointsBtn');b.disabled=t
 const pageNames={proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'تواصل معنا',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
 let pageTrail=['home'];
 function showPage(page,updateUrl=true){
+ window.showPage=showPage;
  if((page==='admin'||page==='adminusers'||page==='proofreview')&&!isAdmin())page='home'; if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
  document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('hidden',x.id!==page));
@@ -1095,7 +1096,7 @@ $('homePageBtn').onclick=()=>showPage('home');
 $('adminPageBtn').onclick=()=>{if(isAdmin())showPage('admin')};
 $('backPageBtn').onclick=()=>{if(pageTrail.length>1){history.back()}else if(pageTrail[pageTrail.length-1]!=='home'){showPage('home')}};
 window.addEventListener('popstate',()=>{if(pageTrail.length>1)pageTrail.pop();const target=location.hash.startsWith('#page=')?decodeURIComponent(location.hash.slice(6)):location.hash.slice(1);showPage(target||'home',false)});
-document.querySelectorAll('#app .stat').forEach((card,i)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const pages=['wallet','tasks','completed','settings'];card.addEventListener('click',()=>showPage(pages[i]));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPage(pages[i])}})});
+document.querySelectorAll('#app .stat').forEach((card,i)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const pages=['adminusers','tasks','completed','settings'];card.addEventListener('click',()=>{if(i===0&&!isAdmin())return;showPage(pages[i])});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i===0&&!isAdmin())return;showPage(pages[i])}})});
 
 const questions=[
 {q:'ما عاصمة المغرب؟',a:['الدار البيضاء','الرباط','فاس'],c:1},
