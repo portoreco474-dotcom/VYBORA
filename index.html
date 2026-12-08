@@ -1119,7 +1119,7 @@ const pageNames={admincompleted:'المهام المكتملة للمستخدم�
 let pageTrail=['home'];
 function showPage(page,updateUrl=true){
  window.showPage=showPage;
-if((page==='admin'||page==='adminusers'||page==='admincompleted'
+  if((page==='admin'||page==='adminusers'||page==='adminhelp'||page==='adminstats'||page==='admincompleted'||page==='proofreview')&&!isAdmin())page='home';
  if(isAdmin()&&['completed','dailyreward','important','mission','contact','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
  if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
