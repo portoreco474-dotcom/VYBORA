@@ -429,6 +429,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
   <button id="adminMenuCard" class="section-card hidden" data-tab="admin"><i data-lucide="crown"></i><span>لوحة المدير</span><small>الإدارة والإحصائيات</small></button>
   <button id="adminUsersCard" class="section-card hidden" data-tab="adminusers"><i data-lucide="users"></i><span>المستخدمون</span><small>الحسابات المسجلة — للمدير فقط</small></button>
   <button id="adminHelpCard" class="section-card hidden" data-tab="adminhelp"><i data-lucide="hand-helping"></i><span>المساعدة</span><small>إرسال النقاط وتعديل أرصدة المستخدمين</small></button>
+  <button id="adminStatsCard" class="section-card hidden" data-tab="adminstats"><i data-lucide="chart-no-axes-combined"></i><span>إحصائيات المنصة</span><small>المؤشرات والرسوم البيانية ونشاط المنصة</small></button>
   <button class="section-card" data-tab="tasks"><i data-lucide="list-checks"></i><span>التفاعل والمهام</span><small>تصفح منشورات المجتمع أو أنجز المهام الخارجية</small></button>
   <button class="section-card" data-tab="newtask"><i data-lucide="plus-circle"></i><span>نشر طلب تفاعل</span><small>أنشئ طلباً جديداً</small></button>
   <button class="section-card" data-tab="submissions"><i data-lucide="clipboard-check"></i><span>طلبات التحقق</span><small>راجع الطلبات المرسلة</small></button>
@@ -562,7 +563,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
   </article>
  </div>
 </section>
-<section id="admin" class="panel tabpane hidden"><h2><i data-lucide="crown"></i> لوحة المدير</h2><div class="grid"><div class="stat">المستخدمون<b id="susers">0</b></div><div class="stat">المهام<b id="stasks">0</b></div><div class="stat">طلبات التحقق<b id="ssubs">0</b></div><div class="stat">المنشورات<b id="sposts">0</b></div><div class="stat">منشورات الصور والفيديو<b id="smediaPosts">0</b></div><div class="stat">التفاعلات<b id="smediaActions">0</b></div><div class="stat">المشاهدات<b id="smediaViews">0</b></div></div>
+<section id="adminstats" class="panel tabpane hidden"><div class="pagebar"><div><div class="muted">VYBORA / إدارة المدير</div><h2><i data-lucide="chart-no-axes-combined"></i> إحصائيات المنصة</h2><p class="muted">نظرة شاملة على المستخدمين والمهام والتفاعل ونشاط المنصة.</p></div><button type="button" class="secondary" onclick="showPage('home')"><i data-lucide="arrow-right"></i> رجوع</button></div><div class="grid"><div class="stat">المستخدمون<b id="susers">0</b></div><div class="stat">المهام<b id="stasks">0</b></div><div class="stat">طلبات التحقق<b id="ssubs">0</b></div><div class="stat">المنشورات<b id="sposts">0</b></div><div class="stat">منشورات الصور والفيديو<b id="smediaPosts">0</b></div><div class="stat">التفاعلات<b id="smediaActions">0</b></div><div class="stat">المشاهدات<b id="smediaViews">0</b></div></div>
 <h3><i data-lucide="list-checks"></i> إدارة المهام</h3><h3><i data-lucide="list-checks"></i> إدارة المهام</h3><div id="admintasks"></div>
 <h3>إحصائيات المنصة الكاملة</h3>
 <div class="grid"><div class="stat">الإنجازات المقبولة<b id="sapproved">0</b></div><div class="stat">الإنجازات المرفوضة<b id="srejected">0</b></div><div class="stat">المعلّقة<b id="spending">0</b></div><div class="stat">إجمالي النقاط المحوّلة<b id="spoints">0</b></div></div>
@@ -571,7 +572,8 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 <div class="grid"><div class="stat">إجمالي التفاعلات<b id="adminTotalInteractions">0</b></div><div class="stat">مشاهدات المنشورات<b id="adminTotalViews">0</b></div><div class="stat">منشورات الوسائط<b id="adminTotalMediaPosts">0</b></div><div class="stat">طلبات الإنجاز<b id="adminTotalSubmissions">0</b></div></div>
 <div class="item"><div class="row"><div><h3>الرسم البياني التفاعلي</h3><p class="muted">غيّر المؤشر لعرض نشاط المنصة خلال آخر 7 أيام.</p></div><select id="adminChartMetric"><option value="subs">طلبات الإنجاز</option><option value="approved">الإنجازات المقبولة</option><option value="transactions">معاملات النقاط</option></select></div><div id="adminActivityChart" style="display:flex;align-items:end;gap:8px;min-height:190px;padding:16px 4px 4px"></div></div>
 <div class="item"><h3>مؤشرات التفاعل التفصيلية</h3><div id="engagementStats"></div></div>
-<div class="item" style="margin:18px 0"><div class="row"><div><h3 style="margin:0">إدارة الحسابات المسجلة</h3><p class="muted">افتح صفحة مستقلة لعرض جميع المستخدمين وأرصدتهم.</p></div><button type="button" class="good" onclick="showPage('adminusers')"><i data-lucide="users"></i> عرض المستخدمين</button></div></div>
+</section>
+<section id="admin" class="panel tabpane hidden"><h2><i data-lucide="crown"></i> لوحة المدير</h2><div class="item" style="margin:18px 0"><div class="row"><div><h3 style="margin:0">إدارة الحسابات المسجلة</h3><p class="muted">افتح صفحة مستقلة لعرض جميع المستخدمين وأرصدتهم.</p></div><button type="button" class="good" onclick="showPage('adminusers')"><i data-lucide="users"></i> عرض المستخدمين</button></div></div>
 <h3><i data-lucide="gift"></i> إعداد الهدية الأسبوعية</h3>
 <div class="item"><p class="muted">غيّر عدد النقاط فقط. يستطيع المستخدم المطالبة بها مرة واحدة كل 7 أيام.</p>
 <label for="weeklyRewardAmount">عدد نقاط الهدية الأسبوعية</label>
@@ -1109,11 +1111,11 @@ $('adjustPointsBtn').onclick=async()=>{const b=$('adjustPointsBtn');b.disabled=t
  note('adminmsg',mode==='subtract'?'تم خصم النقاط وتسجيل العملية.':'تمت إضافة النقاط وتسجيل العملية.','success');
  $('adjustAmount').value='';$('adjustDescription').value='';await load();
 }catch(e){note('adminmsg',e.message,'error')}finally{b.disabled=false;refreshIcons()}};
-const pageNames={adminhelp:'المساعدة وإدارة النقاط',proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
+const pageNames={adminstats:'إحصائيات المنصة',adminhelp:'المساعدة وإدارة النقاط',proofreview:'مراجعة المكافأة الفورية',menu:'القائمة الرئيسية',home:'الرئيسية ولوحة التحكم',tasks:'المهام المتاحة',newtask:'نشر طلب تفاعل',publish:'أضف محتواك',submissions:'طلبات التحقق',completed:'مهامي المكتملة',posts:'المنشورات',myposts:'منشوراتي',otherposts:'منشورات الآخرين',wallet:'المحفظة وسجل العمليات',settings:'إعدادات الحساب',dailyreward:'الهدية الأسبوعية',contact:'حلول',mission:'دور المنصة',important:'تنبيه مهم جداً', 'anti-fraud':'منع التلاعب والغش',penalties:'سياسات العقوبات','proof-rules':'مراجعة الإثباتات (30 دقيقة)',appeals:'طريقة الاعتراض على القرار',admin:'لوحة المدير والإحصائيات',adminusers:'المستخدمون والحسابات المسجلة'};
 let pageTrail=['home'];
 function showPage(page,updateUrl=true){
  window.showPage=showPage;
- if((page==='admin'||page==='adminusers'||page==='adminhelp'||page==='proofreview')&&!isAdmin())page='home';
+ if((page==='admin'||page==='adminusers'||page==='adminhelp'||page==='adminstats'||page==='proofreview')&&!isAdmin())page='home';
  if(isAdmin()&&['completed','dailyreward','important','mission','contact','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
  if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
@@ -1128,7 +1130,7 @@ function showPage(page,updateUrl=true){
  $('pageTitle').textContent=pageNames[page]; if(['posts','myposts','otherposts'].includes(page))refreshCommunityPosts(); $('userbox').classList.remove('hidden'); $('adminPageBtn').classList.toggle('hidden',!isAdmin()||page==='admin');
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(x=>{
   x.classList.toggle('active',x.dataset.tab===page);
-  const managerOnly=['admin','adminusers','adminhelp'].includes(x.dataset.tab);
+  const managerOnly=['admin','adminusers','adminhelp','adminstats'].includes(x.dataset.tab);
   const userOnly=['completed','dailyreward','important','mission','contact'].includes(x.dataset.tab);
   x.style.display=(managerOnly&&!isAdmin())||(userOnly&&isAdmin())?'none':'';
  });
