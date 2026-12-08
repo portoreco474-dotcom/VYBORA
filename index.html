@@ -649,7 +649,7 @@ async function load(){
 $('adminHelpCard').style.display=earlyAdmin?'flex':'none';
  $('adminCompletedCard').classList.toggle('hidden',!earlyAdmin);$('adminCompletedCard').style.display=earlyAdmin?'flex':'none';
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(card=>{
-  if(['completed','dailyreward','important','mission','contact'].includes(card.dataset.tab))card.style.display=earlyAdmin?'none':'';
+  if(['completed','dailyreward','important','mission'].includes(card.dataset.tab))card.style.display=earlyAdmin?'none':'';
  });
  $('adminAccessBanner').style.display=earlyAdmin?'block':'none';
  $('adminQuick').classList.toggle('hidden',!earlyAdmin);
@@ -1107,7 +1107,7 @@ let pageTrail=['home'];
 function showPage(page,updateUrl=true){
  window.showPage=showPage;
   if((page==='admin'||page==='adminusers'||page==='adminhelp'||page==='adminstats'||page==='admincompleted'||page==='proofreview')&&!isAdmin())page='home';
- if(isAdmin()&&['completed','dailyreward','important','mission','contact','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
+ if(isAdmin()&&['completed','dailyreward','important','mission','anti-fraud','penalties','proof-rules','appeals'].includes(page))page='home';
  if(page==='proofreview'&&!activeProofReviewId)page='admin'; if(page==='purchase')page='home'; if(!pageNames[page])page='home'; if(page==='menu')page='home';
  const home=page==='home';
  document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('hidden',x.id!==page));
@@ -1122,7 +1122,7 @@ function showPage(page,updateUrl=true){
  document.querySelectorAll('#sectionMenu button[data-tab]').forEach(x=>{
   x.classList.toggle('active',x.dataset.tab===page);
 const managerOnly=['admin','adminusers','adminhelp','adminstats','admincompleted'].includes(x.dataset.tab);
-  const userOnly=['completed','dailyreward','important','mission','contact'].includes(x.dataset.tab);
+  const userOnly=['completed','dailyreward','important','mission'].includes(x.dataset.tab);
   x.style.display=(managerOnly&&!isAdmin())||(userOnly&&isAdmin())?'none':'';
  });
  if(page==='wallet'){ $('walletPageBalance').textContent=$('settingsBalance').textContent; $('walletPageTransactions').innerHTML=$('transactions').innerHTML; }
