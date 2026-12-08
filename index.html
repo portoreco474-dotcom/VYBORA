@@ -637,6 +637,9 @@ async function load(){
  $('adminMenuCard').style.display=earlyAdmin?'flex':'none';
  $('adminUsersCard').classList.toggle('hidden',!earlyAdmin);
  $('adminUsersCard').style.display=earlyAdmin?'flex':'none';
+ document.querySelectorAll('#sectionMenu button[data-tab]').forEach(card=>{
+  if(['completed','dailyreward','important','mission','contact'].includes(card.dataset.tab))card.style.display=earlyAdmin?'none':'';
+ });
  $('adminAccessBanner').style.display=earlyAdmin?'block':'none';
  $('adminQuick').classList.toggle('hidden',!earlyAdmin);
  if(earlyAdmin){$('adminMenuCard').textContent='👑 لوحة تحكم المدير';$('adminAccessBanner').textContent='👑 فتح لوحة تحكم المدير';$('dailyClaimButton').style.display='none';}
@@ -828,7 +831,7 @@ async function renderAdminProofs(pending,people){
 }
 function renderAdminReports(rows){
  const statusLabel={new:'جديد',in_progress:'قيد المعالجة',resolved:'تم الحل',closed:'مغلق'};
- $('adminReports').innerHTML=rows.length?rows.map(r=>'<article class="item"><div class="row"><b>'+esc(r.subject)+'</b><span class="pill">'+esc(statusLabel[r.status]||r.status)+'</span></div><div class="muted">المستخدم: '+esc(r.user_id)+' · '+esc(r.category)+' · '+date(r.created_at)+'</div><p style="white-space:pre-wrap">'+esc(r.message)+'</p><label>حالة البلاغ</label><select id="reportStatus-'+r.id+'"><option value="new" '+(r.status==='new'?'selected':'')+'>جديد</option><option value="in_progress" '+(r.status==='in_progress'?'selected':'')+'>قيد المعالجة</option><option value="resolved" '+(r.status==='resolved'?'selected':'')+'>تم الحل</option><option value="closed" '+(r.status==='closed'?'selected':'')+'>مغلق</option></select><label>رد المدير</label><textarea id="reportReply-'+r.id+'" maxlength="3000" placeholder="اكتب ردك لصاحب البلاغ">'+esc(r.admin_reply||'')+'</textarea><div class="actions"><button onclick="window.updateReport(\''+r.id+'\')">حفظ التحديث والرد</button></div></article>').join(''):'<div class="empty">لا توجد بلاغات مستلمة حالياً.</div>';
+ $('adminReports').innerHTML=rows.length?rows.map(r=>{const reporter=adminPeople.find(p=>p.id===r.user_id);return '<article class="item"><div class="row"><b>'+esc(r.subject)+'</b><span class="pill">'+esc(statusLabel[r.status]||r.status)+'</span></div><div class="muted">المستخدم: '+esc(reporter?.display_name||'مستخدم')+' · '+esc(r.category)+' · '+date(r.created_at)+'</div><p style="white-space:pre-wrap">'+esc(r.message)+'</p><label>حالة البلاغ</label><select id="reportStatus-'+r.id+'"><option value="new" '+(r.status==='new'?'selected':'')+'>جديد</option><option value="in_progress" '+(r.status==='in_progress'?'selected':'')+'>قيد المعالجة</option><option value="resolved" '+(r.status==='resolved'?'selected':'')+'>تم الحل</option><option value="closed" '+(r.status==='closed'?'selected':'')+'>مغلق</option></select><label>رد المدير</label><textarea id="reportReply-'+r.id+'" maxlength="3000" placeholder="اكتب ردك لصاحب البلاغ">'+esc(r.admin_reply||'')+'</textarea><div class="actions"><button onclick="window.updateReport(\''+r.id+'\')">حفظ التحديث والرد</button></div></article>'}).join(''):'<div class="empty">لا توجد بلاغات مستلمة حالياً.</div>';
 }
 window.updateReport=async id=>{
  if(!isAdmin())return;
