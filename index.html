@@ -494,7 +494,7 @@ input:focus,textarea:focus,select:focus{border-color:#f4cf69;box-shadow:0 0 0 3p
 <section id="dailyreward" class="panel tabpane hidden"><h2><i data-lucide="gift"></i> الهدية الأسبوعية</h2><p class="muted">احصل على مكافأتك الأسبوعية وأضف النقاط مباشرة إلى محفظتك. يمكنك المطالبة بها مرة واحدة كل 7 أيام.</p><div class="stat" style="margin:18px 0"><span class="stat-icon"><i data-lucide="coins"></i></span><span class="muted">المكافأة الأسبوعية للمستخدم</span><b>500 نقطة</b></div><button id="dailyClaimButton" class="good" type="button"><i data-lucide="gift"></i> استلام الهدية الأسبوعية</button><div id="dailyRewardMsg" style="margin-top:12px"></div></section>
 <section id="tasks" class="panel tabpane"><h2><i data-lucide="list-checks"></i> المنشورات المتاحة للتفاعل</h2><p class="muted">شاهد الصور والفيديوهات داخل الموقع، وتفاعل مع منشورات الأعضاء الآخرين. كما تظهر هنا طلبات التفاعل على الروابط الخارجية.</p><h3><i data-lucide="images"></i> صور وفيديوهات الأعضاء للتفاعل</h3><div id="taskMediaPostList"></div><div id="taskMediaMsg"></div><hr style="margin:24px 0;border-color:var(--line)"><h3><i data-lucide="link"></i> طلبات التفاعل على الروابط</h3><div id="tasklist"></div><hr style="margin:28px 0;border-color:var(--line)"><h2><i data-lucide="folder-open"></i> منشوراتي المنشورة للآخرين</h2><p class="muted">هنا تجد روابط المنشورات التي نشرتها، وعدد التفاعلات والإثباتات التي وصلت إليها.</p><div id="myTaskList"></div></section>
 <section id="newtask" class="panel tabpane hidden"><h2><i data-lucide="plus-circle"></i> أضف محتواك – طلب تفاعل جديد</h2>
-<p class="muted">اختر المنصة ونوع المهمة: إعجاب أو تعليق أو مشاركة أو زيارة الرابط أو مشاهدة المحتوى. يتم حجز مجموع النقاط من محفظتك عند حفظ الطلب.</p>
+<p class="muted">اختر المنصة ونوع المهمة. متابعة الحساب مكافأتها ثابتة 20 نقطة، ويجب رفع Screenshot واضحة لإثبات المتابعة. يتم حجز مجموع النقاط من محفظتك عند حفظ الطلب.</p>
 <label>رابط المنشور أو الحساب</label><input id="turl" type="url" placeholder="https://..." />
 <label>مكان التفاعل المطلوب</label><select id="tplace"><option value="منشور">منشور</option><option value="فيديو">فيديو</option><option value="حساب شخصي">حساب شخصي</option><option value="صفحة">صفحة</option><option value="قناة">قناة</option></select><p class="muted">عند فتح الرابط، سيحاول الهاتف تشغيل التطبيق الأصلي للمنصة إذا كان مثبتاً.</p>
 <div class="two">
@@ -763,7 +763,7 @@ $('publishMedia').onclick=async()=>{
 };
 
 
-function interactionActionLabel(a){return a==='like'?'إعجاب':a==='comment'?'تعليق':'مشاركة'}
+function interactionActionLabel(a){return a==='like'?'إعجاب':a==='comment'?'تعليق':a==='follow'?'متابعة حساب':'مشاركة'}
 function renderInteractionProofs(){const mine=interactionProofs.filter(x=>x.user_id===user.id);$('myInteractionProofs').innerHTML=mine.length?mine.slice(0,30).map(x=>'<article class="item"><b>'+esc(interactionActionLabel(x.action_type))+'</b> · <span class="pill">'+(x.status==='pending'?'بانتظار المراجعة':x.status==='approved'?'مقبول':'مرفوض')+'</span><div class="muted">'+date(x.created_at)+(x.review_note?' · ملاحظة المدير: '+esc(x.review_note):'')+'</div></article>').join(''):'<div class="empty">لا توجد إثباتات تفاعل حتى الآن.</div>'}
 window.openInteractionProof=(postId,kind='post')=>{
  const source=kind==='post'?postInteractions:mediaInteractions;const availableActions=[...new Set(source.filter(x=>x.post_id===postId&&x.user_id===user.id&&['like','comment','share'].includes(x.action_type)).map(x=>x.action_type))];if(!availableActions.length){alert('نفّذ إعجاباً أو تعليقاً أو مشاركة أولاً، ثم ارفع صورة الإثبات.');return;}
@@ -996,10 +996,12 @@ async function claimDailyReward(){const buttons=[$('daily'),$('dailyClaimButton'
 $('daily').onclick=claimDailyReward;$('dailyClaimButton').onclick=claimDailyReward;
 $('refreshData').onclick=async()=>{const b=$('refreshData');b.disabled=true;try{await load();note('dashmsg','تم تحديث جميع البيانات من قاعدة البيانات.','success')}catch(e){note('dashmsg',e.message,'error')}finally{b.disabled=false;refreshIcons()}};
 function refreshInteractionOptions(){
- const actions=['إعجاب','تعليق','مشاركة','زيارة الرابط','مشاهدة المحتوى'];
+ const actions=['إعجاب','تعليق','مشاركة','زيارة الرابط','مشاهدة المحتوى','متابعة حساب'];
  $('taction').innerHTML=actions.map(a=>'<option value="'+a+'">'+a+'</option>').join('');
+ syncTaskReward();
 }
-$('tplatform').onchange=refreshInteractionOptions;refreshInteractionOptions();
+function syncTaskReward(){const follow=$('taction').value==='متابعة حساب';if(follow)$('tpoints').value='20';else if($('tpoints').value==='20')$('tpoints').value='1';$('tpoints').disabled=follow;}
+$('tplatform').onchange=refreshInteractionOptions;$('taction').onchange=syncTaskReward;refreshInteractionOptions();
 let previousCountrySelection=['ALL'];
 $('tcountries').addEventListener('change',()=>{const select=$('tcountries'),selected=Array.from(select.selectedOptions).map(o=>o.value),added=selected.filter(v=>!previousCountrySelection.includes(v));if(added.includes('ALL')){Array.from(select.options).forEach(o=>o.selected=o.value==='ALL')}else if(added.length){const all=select.querySelector('option[value="ALL"]');if(all)all.selected=false}previousCountrySelection=Array.from(select.selectedOptions).map(o=>o.value)});
 function normalizeTaskDigits(value){return String(value).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)));}
@@ -1030,7 +1032,7 @@ $('createTask').onclick=async()=>{
  if(existingError)throw existingError;
  if((existingTasks||[]).some(t=>(isPageLike?['إعجاب','إعجاب بالصفحة'].includes(String(t.action_type||'').trim()):t.action_type===action)&&normalizeTaskUrl(t.target_url,platform)===url))throw new Error(isPageLike?'هذا رابط صفحة فيسبوك موجود بالفعل لدى أحد المستخدمين أو المدير. لا يمكن تكراره.':'هذا الرابط موجود بالفعل ضمن المهام النشطة بنفس نوع المهمة. لن نكرر نشره.');
  const title=platform+' - '+action;
- await rpc('create_task',{p_title:title,p_description:'[مكان التفاعل: '+place+']\n'+$('tdesc').value,p_platform:platform,p_action_type:action,p_target_url:url,p_points_per_completion:points,p_max_completions:count.toString(),p_target_countries:countries});
+ await rpc('create_task',{p_title:title,p_description:'[مكان التفاعل: '+place+']\n'+(action==='متابعة حساب'?'المطلوب: متابعة الحساب خارج VYBORA، ثم رفع Screenshot واضحة من الصفحة تُظهر حالة المتابعة.':'')+'\n'+$('tdesc').value,p_platform:platform,p_action_type:action,p_target_url:url,p_points_per_completion:points,p_max_completions:count.toString(),p_target_countries:countries});
  note('newtaskmsg','تم حفظ طلب التفاعل وحجز النقاط بنجاح.','success');$('turl').value='';$('tdesc').value='';await load();
 }catch(e){note('newtaskmsg',e.message,'error')}finally{button.disabled=false}};
 function renderMyPurchases(){ $('myPurchases').innerHTML=purchaseRequests.map(x=>'<article class="item">'+esc(x.payment_method)+' · '+money(x.points)+' نقطة · '+esc(x.transfer_reference)+' · '+(x.status==='pending'?'قيد المراجعة':x.status==='approved'?'تمت الموافقة':'مرفوض')+'</article>').join('')||'<div class="empty">لا توجد طلبات سابقة.</div>'; }
